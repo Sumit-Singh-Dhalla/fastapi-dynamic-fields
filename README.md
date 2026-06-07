@@ -1,6 +1,6 @@
 # Nested Fields Manager
 
-A **monolithic FastAPI application** for creating and managing fields with **unlimited nesting depth**. Follows the same project structure used across all 50Fin FastAPI services.
+A **monolithic FastAPI application** for creating and managing fields with **unlimited nesting depth**. 
 
 ---
 
@@ -108,7 +108,7 @@ def build_tree(field: Field) -> FieldTree:
 
 Base URL: `http://localhost:8000/api/v1`
 
-All responses follow the standard 50Fin format:
+All responses follow the standard  format:
 ```json
 { "code": 200, "detail": "...", "data": { ... } }
 ```
