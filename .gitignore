@@ -1,0 +1,12 @@
+*/*.pyc
+*.pyc
+__pycache__
+.pytest_cache
+aloud
+.env
+.env.yaml
+.dev_env.yaml
+.prod_env.yaml
+.prod_old_env.yaml
+.idea
+env

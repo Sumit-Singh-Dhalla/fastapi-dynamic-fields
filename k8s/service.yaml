@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nested-fields-service
+  namespace: default
+spec:
+  selector:
+    app: nested-fields-app
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000
+  type: LoadBalancer   # use NodePort for bare-metal / minikube
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nested-fields-ingress
+  namespace: default
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+    - host: nested-fields.local   # update to your domain
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: nested-fields-service
+                port:
+                  number: 80

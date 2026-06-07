@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Nested Fields Manager{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Field Tree</h1>
+    <p class="page-subtitle">Create and manage fields with unlimited nesting depth.</p>
+  </div>
+  <button class="btn btn-primary" onclick="openCreateModal(null)">
+    + New Root Field
+  </button>
+</div>
+
+<div id="tree-container" class="tree-container">
+  <div class="tree-loading">
+    <div class="spinner"></div>
+    <span>Loading fields…</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", loadTree);
+</script>
+{% endblock %}

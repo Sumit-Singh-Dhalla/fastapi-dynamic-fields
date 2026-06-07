@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nested-fields-config
+  namespace: default
+data:
+  APP_NAME: "Nested Fields Manager"
+  DEBUG: "false"
